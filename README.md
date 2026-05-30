@@ -98,7 +98,6 @@ Kontribusi sangat diterima! Untuk perubahan besar, silakan buka *issue* terlebih
 
 ## 📄 Lisensi
 
-Proyek ini dilisensikan di bawah MIT License - lihat [LICENSE](LICENSE) untuk detail.
 
 Font Press Start 2P dan Space Mono dilisensikan di bawah SIL Open Font License.  
 Ikon SVG berasal dari Lucide (MIT).
