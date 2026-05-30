@@ -1,105 +1,126 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="pacman">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Custom Whack! — Pukul apa pun yang mengganggumu</title>
-  <meta name="description" content="Game whack-a-mole kustom: pukul teks atau gambar pilihanmu sendiri!">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Custom Whack! — Pukul apa pun yang mengganggumu</title>
+    <meta name="description" content="Game whack-a-mole kustom: pukul teks atau gambar pilihanmu sendiri!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
 </head>
+
 <body>
-  <header class="game-header">
-    <h1 class="game-title">Custom Whack!</h1>
-    <p class="game-subtitle">Tugas, gambar, apa pun — pukul saja!</p>
-  </header>
+    <header class="game-header">
+        <h1 class="game-title">Custom Whack!</h1>
+        <p class="game-subtitle">Tugas, gambar, apa pun — pukul saja!</p>
+    </header>
 
-  <main class="game-container" aria-label="Area permainan Whack-a-Mole kustom">
-    <!-- Panel kustomisasi -->
-    <details class="settings-panel" id="settingsPanel">
-      <summary class="settings-summary">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
-        </svg>
-        Kustomisasi Target
-      </summary>
-      <div class="settings-content">
-        <div class="mode-toggle">
-          <span>Mode target:</span>
-          <label>
-            <input type="radio" name="mode" value="text" checked> Teks
-          </label>
-          <label>
-            <input type="radio" name="mode" value="image"> Gambar
-          </label>
+    <main class="game-container" aria-label="Area permainan Whack-a-Mole kustom">
+        <!-- Panel kustomisasi -->
+        <details class="settings-panel" id="settingsPanel">
+            <summary class="settings-summary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+                    </path>
+                </svg>
+                Kustomisasi Target
+            </summary>
+            <div class="settings-content">
+                <div class="mode-toggle">
+                    <span>Mode target:</span>
+                    <label>
+                        <input type="radio" name="mode" value="text" checked> Teks
+                    </label>
+                    <label>
+                        <input type="radio" name="mode" value="image"> Gambar
+                    </label>
+                </div>
+
+                <!-- Mode teks -->
+                <div class="mode-section" id="textModeSettings">
+                    <label for="taskInput">Daftar tugas (satu per baris):</label>
+                    <textarea id="taskInput" rows="5"
+                        placeholder="Ketik tugasmu di sini...&#10;Contoh: Revisi Bab 2&#10;Balas Email&#10;Rapat Zoom"></textarea>
+                    <button type="button" id="updateTasksBtn" class="btn btn-primary">Perbarui Daftar</button>
+                    <span class="hint">Teks akan muncul di lubang secara acak.</span>
+                </div>
+
+                <!-- Mode gambar -->
+                <div class="mode-section" id="imageModeSettings" style="display:none;">
+                    <label for="imageUpload">Upload gambar (jpg, png, svg, gif):</label>
+                    <input type="file" id="imageUpload" accept="image/*" multiple>
+                    <div id="imagePreview" class="image-preview"></div>
+                    <span class="hint">Gambar-gambar ini akan muncul sebagai target pukulan.</span>
+                </div>
+            </div>
+        </details>
+
+        <!-- Papan skor & nyawa -->
+        <div class="scoreboard">
+            <div class="score-item">
+                <span class="label">Skor</span>
+                <span class="value" id="scoreDisplay">0</span>
+            </div>
+            <div class="score-item timer" id="timerSection">
+                <span class="label">Waktu</span>
+                <span class="value" id="timerDisplay">0:30</span>
+            </div>
+            <div class="score-item lives">
+                <span class="label">Nyawa</span>
+                <span class="value" id="livesDisplay" aria-live="polite">
+                    <!-- SVG hati dari JS -->
+                </span>
+            </div>
         </div>
 
-        <!-- Mode teks -->
-        <div class="mode-section" id="textModeSettings">
-          <label for="taskInput">Daftar tugas (satu per baris):</label>
-          <textarea id="taskInput" rows="5" placeholder="Ketik tugasmu di sini...&#10;Contoh: Revisi Bab 2&#10;Balas Email&#10;Rapat Zoom"></textarea>
-          <button type="button" id="updateTasksBtn" class="btn btn-primary">Perbarui Daftar</button>
-          <span class="hint">Teks akan muncul di lubang secara acak.</span>
+        <!-- Grid lubang -->
+        <div class="hole-grid" id="holeGrid" role="group" aria-label="Grid lubang target">
+            <!-- 6 lubang akan diisi oleh JS -->
         </div>
 
-        <!-- Mode gambar -->
-        <div class="mode-section" id="imageModeSettings" style="display:none;">
-          <label for="imageUpload">Upload gambar (jpg, png, svg, gif):</label>
-          <input type="file" id="imageUpload" accept="image/*" multiple>
-          <div id="imagePreview" class="image-preview"></div>
-          <span class="hint">Gambar-gambar ini akan muncul sebagai target pukulan.</span>
+        <!-- Tombol kontrol -->
+        <div class="controls">
+            <button class="btn btn-primary" id="startBtn" aria-label="Mulai permainan">Mulai</button>
+            <button class="btn btn-secondary" id="pauseBtn" aria-label="Jeda permainan" disabled>Jeda</button>
+            <button class="btn btn-ghost" id="resetBtn" aria-label="Reset permainan">Reset</button>
         </div>
-      </div>
-    </details>
 
-    <!-- Papan skor & nyawa -->
-    <div class="scoreboard">
-      <div class="score-item">
-        <span class="label">Skor</span>
-        <span class="value" id="scoreDisplay">0</span>
-      </div>
-      <div class="score-item timer" id="timerSection">
-        <span class="label">Waktu</span>
-        <span class="value" id="timerDisplay">0:30</span>
-      </div>
-      <div class="score-item lives">
-        <span class="label">Nyawa</span>
-        <span class="value" id="livesDisplay" aria-live="polite">
-          <!-- SVG hati dari JS -->
-        </span>
-      </div>
-    </div>
+        <!-- Alert akhir permainan -->
+        <div class="game-over-alert" id="gameOverAlert" role="alert" aria-live="assertive" hidden>
+            <div class="game-over-content">
+                <h2 class="game-over-title">Waktu Habis!</h2>
+                <p class="game-over-score">Skor Akhir: <span id="finalScore">0</span></p>
+                <p class="game-over-message" id="finalMessage"></p>
+                <button class="btn btn-primary" id="playAgainBtn">Main Lagi</button>
+                <button class="btn btn-ghost" id="closeAlertBtn">Tutup</button>
+            </div>
+        </div>
+    </main>
 
-    <!-- Grid lubang -->
-    <div class="hole-grid" id="holeGrid" role="group" aria-label="Grid lubang target">
-      <!-- 6 lubang akan diisi oleh JS -->
-    </div>
+    <footer class="game-footer">
+        <p>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="vertical-align: middle;">
+                <line x1="6" y1="12" x2="10" y2="12"></line>
+                <line x1="8" y1="10" x2="8" y2="14"></line>
+                <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                <rect x="2" y="6" width="20" height="12" rx="0"></rect>
+                <path d="M6 12H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2"></path>
+            </svg>
+            Custom Whack! · Pukul apa pun yang mengganggumu · <span id="versionDisplay">v1.0.0</span>
+        </p>
+    </footer>
 
-    <!-- Tombol kontrol -->
-    <div class="controls">
-      <button class="btn btn-primary" id="startBtn" aria-label="Mulai permainan">Mulai</button>
-      <button class="btn btn-secondary" id="pauseBtn" aria-label="Jeda permainan" disabled>Jeda</button>
-      <button class="btn btn-ghost" id="resetBtn" aria-label="Reset permainan">Reset</button>
-    </div>
-  </main>
-
-  <footer class="game-footer">
-    <p>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="vertical-align: middle;">
-        <line x1="6" y1="12" x2="10" y2="12"></line>
-        <line x1="8" y1="10" x2="8" y2="14"></line>
-        <line x1="15" y1="13" x2="15.01" y2="13"></line>
-        <line x1="18" y1="11" x2="18.01" y2="11"></line>
-        <rect x="2" y="6" width="20" height="12" rx="0"></rect>
-        <path d="M6 12H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2"></path>
-      </svg>
-      Custom Whack! · Pukul apa pun yang mengganggumu · <span id="versionDisplay">v1.0.0</span>
-    </p>
-  </footer>
-
-  <script src="assets/script.js" defer></script>
+    <script src="assets/script.js" defer></script>
 </body>
+
 </html>

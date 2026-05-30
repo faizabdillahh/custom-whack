@@ -58,6 +58,14 @@
   const imageUpload = document.getElementById('imageUpload');
   const imagePreview = document.getElementById('imagePreview');
 
+  // Alert custom UI
+  const settingsAlert = document.getElementById('settingsAlert');
+  const gameOverAlert = document.getElementById('gameOverAlert');
+  const finalScoreSpan = document.getElementById('finalScore');
+  const finalMessageP = document.getElementById('finalMessage');
+  const playAgainBtn = document.getElementById('playAgainBtn');
+  const closeAlertBtn = document.getElementById('closeAlertBtn');
+
   const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
   const randomTask = () => state.tasks[Math.floor(Math.random() * state.tasks.length)];
   const randomImage = () => state.images[Math.floor(Math.random() * state.images.length)];
@@ -271,9 +279,7 @@
 
     const hit = whackMole(holeIndex);
     if (!hit) {
-      // Klik pada lubang kosong
       if (state.activeMoles.size > 0) {
-        // Hukum mole terlama
         const oldestMoleKey = state.activeMoles.keys().next().value;
         hideMole(oldestMoleKey, true);
       }
@@ -325,6 +331,16 @@
       livesHTML += svgHeartOff;
     }
     livesDisplay.innerHTML = livesHTML;
+  }
+
+  // Alert kustomisasi (opsional, muncul saat update)
+  function showSettingsAlert(text) {
+    if (!settingsAlert) return;
+    settingsAlert.textContent = text;
+    settingsAlert.classList.add('show');
+    setTimeout(() => {
+      settingsAlert.classList.remove('show');
+    }, 2000);
   }
 
   function startRound() {
@@ -383,15 +399,27 @@
     state.activeMoles.clear();
 
     const message = state.score >= 100 ? 'LUAR BIASA!' : state.score >= 50 ? 'BAGUS!' : 'COBA LAGI!';
-    setTimeout(() => {
-      alert(`Skor Akhir: ${state.score}\n${message}`);
-    }, 100);
+
+    // Tampilkan alert game over
+    finalScoreSpan.textContent = state.score;
+    finalMessageP.textContent = message;
+    gameOverAlert.hidden = false;
+    // Trigger reflow agar transisi berjalan
+    void gameOverAlert.offsetWidth;
+    gameOverAlert.classList.add('show');
 
     startBtn.disabled = false;
     pauseBtn.disabled = true;
     pauseBtn.textContent = 'Jeda';
     updateScoreboard();
     announceToScreenReader(`Permainan selesai. Skor: ${state.score}.`);
+  }
+
+  function hideGameOverAlert() {
+    gameOverAlert.classList.remove('show');
+    setTimeout(() => {
+      gameOverAlert.hidden = true;
+    }, 150);
   }
 
   function resetGame() {
@@ -424,6 +452,7 @@
       state.tasks = raw.split('\n').map(t => t.trim()).filter(t => t.length > 0);
     }
     taskInput.value = state.tasks.join('\n');
+    showSettingsAlert('Daftar tugas diperbarui!');
   }
 
   function switchMode(mode) {
@@ -456,6 +485,8 @@
       };
       reader.readAsDataURL(file);
     });
+
+    showSettingsAlert(`${files.length} gambar berhasil diupload!`);
   }
 
   // Event listeners
@@ -470,6 +501,14 @@
     });
   });
   imageUpload.addEventListener('change', handleImageUpload);
+
+  // Alert game over
+  playAgainBtn.addEventListener('click', () => {
+    hideGameOverAlert();
+    startRound();
+  });
+
+  closeAlertBtn.addEventListener('click', hideGameOverAlert);
 
   document.addEventListener('keydown', (e) => {
     if (!state.isRunning || state.isPaused) return;
@@ -495,6 +534,8 @@
     updateScoreboard();
     taskInput.value = state.tasks.join('\n');
     switchMode('text');
+    gameOverAlert.hidden = true;
+    gameOverAlert.classList.remove('show');
     versionDisplay.textContent = 'v1.0.0';
   }
 
